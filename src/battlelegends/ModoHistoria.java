@@ -1,4 +1,4 @@
-    package battlelegends;
+package battlelegends;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,6 +31,15 @@ public class ModoHistoria {
         escenarios.get(escenarioActual).mostrarEscenario();
 
         avanzarEscenario();
+    }
+    public boolean iniciarHistoriaDesde(int indice){
+        if (indice<0|| indice >= escenarios.size()){
+            return false;
+        }
+        escenarioActual = indice;
+        escenarios.get(escenarioActual).mostrarEscenario();
+        avanzarEscenario();
+        return true;
     }
 
     public void avanzarEscenario() {
