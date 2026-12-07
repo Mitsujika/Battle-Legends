@@ -16,6 +16,9 @@ public class Combate {
     }
 
     public void iniciarCombate() {
+        if (participante1 == null || participante2 == null) {
+            return;
+        }
         this.turno = 1;
         System.out.println("=== INICIO DE COMBATE ===");
         System.out.println(participante1.getNombre() + " [" + participante1.getRol() + "] VS "
@@ -53,9 +56,11 @@ public class Combate {
     public void reiniciarCombate() {
         if (participante1 != null) {
             participante1.vida = this.vidaInicialParticipante1;
+            participante1.reiniciarEstadoCombate();
         }
         if (participante2 != null) {
             participante2.vida = this.vidaInicialParticipante2;
+            participante2.reiniciarEstadoCombate();
         }
         this.turno = 1;
         System.out.println("Combate reiniciado. Turno actual: " + this.turno);
@@ -71,5 +76,64 @@ public class Combate {
 
     public int getTurno() {
         return turno;
+    }
+
+    // ---- Combate por acciones (nuevo) ----
+
+    /** Verdadero si alguno de los dos ya no está vivo. */
+    public boolean estaTerminado() {
+        return participante1 == null || participante2 == null
+                || !participante1.estaVivo() || !participante2.estaVivo();
+    }
+
+    /** Pasa al siguiente turno (se llama al terminar una ronda completa). */
+    public void avanzarTurno() {
+        turno++;
+    }
+
+    /**
+     * Ejecuta la acción elegida por "actor" sobre "objetivo" y devuelve un texto
+     * que describe lo ocurrido. Antes de llamarlo, el actor debe haber llamado
+     * a iniciarTurno().
+     */
+    public String ejecutarAccion(Personaje actor, Personaje objetivo, Accion accion) {
+        if (actor == null || objetivo == null || accion == null) {
+            return "";
+        }
+        if (accion == Accion.ESPECIAL && !actor.puedeUsarEspecial()) {
+            accion = Accion.ATACAR;
+        }
+
+        switch (accion) {
+            case DEFENDER:
+                actor.setDefendiendo(true);
+                return actor.getNombre() + " levanta la guardia (recibirá la mitad de daño).";
+
+            case CURAR:
+                if (!actor.puedeCurar()) {
+                    return actor.getNombre() + " intenta repararse, pero no puede.";
+                }
+                int cantidad = Math.max(1, (int) Math.round(actor.getVidaMaxima() * 0.30));
+                int curado = actor.usarCuracion(cantidad);
+                return actor.getNombre() + " se repara y recupera " + curado + " de vida.";
+
+            case ESPECIAL:
+                int danioEsp = Math.max(1,
+                        (int) Math.round(actor.getAtaque() * 1.8) - objetivo.getDefensa() / 2);
+                int antesEsp = objetivo.getVida();
+                objetivo.recibirDanio(danioEsp, true);
+                actor.activarEnfriamientoEspecial();
+                return actor.getNombre() + " lanza un ATAQUE ESPECIAL a " + objetivo.getNombre()
+                        + " y causa " + (antesEsp - objetivo.getVida()) + " de daño (ignora la guardia).";
+
+            default:
+                int danio = Math.max(1, actor.getAtaque() - objetivo.getDefensa());
+                boolean guardia = objetivo.isDefendiendo();
+                int antes = objetivo.getVida();
+                objetivo.recibirDanio(danio);
+                return actor.getNombre() + " ataca a " + objetivo.getNombre() + " y causa "
+                        + (antes - objetivo.getVida()) + " de daño"
+                        + (guardia ? " (reducido por la guardia)." : ".");
+        }
     }
 }

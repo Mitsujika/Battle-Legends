@@ -1,10 +1,9 @@
 package battlelegends;
 
+import javax.swing.SwingUtilities;
+
 public class BattleLegends {
     public static void main(String[] args) {
-        MenuPrincipal menu = new MenuPrincipal();
-
-        menu.mostrarMenu();
+        SwingUtilities.invokeLater(() -> new MenuPrincipal().mostrarMenu());
     }
-    
 }

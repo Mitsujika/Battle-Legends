@@ -11,12 +11,36 @@ import java.awt.Dimension;
 
 public class Dialogo {
 
-    private final String texto;
-    private final String personajeEmisor;
+    private String texto;
+    private String personajeEmisor;
+    private String imagen;   // GIF opcional que se muestra con esta línea
+    private String efecto;   // efecto de sonido opcional al aparecer
 
     public Dialogo(String texto, String personajeEmisor) {
+        this(texto, personajeEmisor, null, null);
+    }
+
+    public Dialogo(String texto, String personajeEmisor, String imagen, String efecto) {
         this.texto = texto;
         this.personajeEmisor = personajeEmisor;
+        this.imagen = imagen;
+        this.efecto = efecto;
+    }
+
+    public String getTexto() {
+        return texto;
+    }
+
+    public String getPersonajeEmisor() {
+        return personajeEmisor;
+    }
+
+    public String getImagen() {
+        return imagen;
+    }
+
+    public String getEfecto() {
+        return efecto;
     }
 
     public void mostrarDialogo() {
@@ -51,7 +75,6 @@ public class Dialogo {
     }
 
     public void siguienteDialogo() {
-        // El avance de la secuencia se conectará con Escenario.
+        // El avance de la secuencia lo gestiona VisorHistoria.
     }
 }
-

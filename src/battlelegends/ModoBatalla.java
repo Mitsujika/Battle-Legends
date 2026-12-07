@@ -1,179 +1,119 @@
 package battlelegends;
 
-import java.io.File;
-import java.util.Scanner;
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.SwingUtilities;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
 
+/**
+ * Modo Batalla: el jugador elige un luchador y enfrenta 3 rondas contra
+ * enemigos controlados por IA. La dificultad (Configuración) cambia las
+ * estadísticas de los enemigos y qué tan inteligentes son.
+ */
 public class ModoBatalla {
-    private static class CombatienteBase extends Personaje {
-        public CombatienteBase(String nombre, String rol, int vida, int ataque, int defensa) {
-            super(nombre, rol, vida, ataque, defensa);
-        }
-    }
 
-    private Personaje jugadorSeleccionado;
-    private Personaje enemigoSeleccionado;
-    private String dificultad;
-    private Combate combateActual;
-    private boolean goreActivado;
+    private static final int RONDAS = 3;
 
-    private static final String CARPETA_GIFS = "gifs" + File.separator;
-
-    // GIFs de Runner / Retrunner (ejecución y desintegración)
-    private static final String GIF_RUNNER_DERROTA_MERC = "Ejecución digital en ciudad neón (1)_2.gif";
-    private static final String GIF_RUNNER_DERROTA_ARQUERO = "Desintegración digital en la ciudad cyberpunk (1)_3.gif";
-
-    // GIFs de Merc
-    private static final String GIF_MERC_DERROTA_ARQUERO = "Combate cyberpunk_ caída del arquero (1)_3.gif";
-    private static final String GIF_MERC_DERROTA_RUNNER = "Combo cibernético en la ciudad neón (1)_2.gif";
-
-    // GIFs de Arquero
-    private static final String GIF_ARQUERO_DERROTA_RUNNER = "Mori_duelo_neon_2.gif";
-    private static final String GIF_ARQUERO_DERROTA_MERC = "Duelo neón_ caída del guerrero (1)_4.gif";
+    private final String dificultad;
+    private final SistemaLogros logros = SistemaLogros.getInstancia();
 
     public ModoBatalla() {
-        this.goreActivado = false;
+        this("Normal");
     }
 
-    public ModoBatalla(boolean goreActivado) {
-        this.goreActivado = goreActivado;
+    public ModoBatalla(String dificultad) {
+        this.dificultad = (dificultad != null) ? dificultad : "Normal";
     }
 
-    public void configurarGore(boolean activar) {
-        this.goreActivado = activar;
-    }
+    public void iniciar() {
+        Jugador jugador = elegirLuchador();
+        if (jugador == null) {
+            return;
+        }
 
-    public boolean isGoreActivado() {
-        return goreActivado;
-    }
+        InteligenciaEnemiga.Nivel nivel = InteligenciaEnemiga.Nivel.desdeTexto(dificultad);
+        List<Enemigo> enemigos = crearEnemigos(nivel);
 
-    public void solicitarOpcionGore(Scanner scanner) {
-        while (true) {
-            System.out.print("¿Deseas activar la opción GORE para ver las animaciones? (S/N): ");
-            String respuesta = scanner.nextLine().trim().toLowerCase();
-            if (respuesta.equals("s") || respuesta.equals("si") || respuesta.equals("sí")) {
-                this.goreActivado = true;
-                System.out.println("Opción Gore: SÍ (animaciones activadas).");
-                break;
-            } else if (respuesta.equals("n") || respuesta.equals("no")) {
-                this.goreActivado = false;
-                System.out.println("Opción Gore: NO (no se mostrarán animaciones).");
-                break;
-            } else {
-                System.out.println("Entrada no válida. Escribe 'S' para Sí o 'N' para No.");
+        for (int i = 0; i < enemigos.size(); i++) {
+            Enemigo enemigo = enemigos.get(i);
+
+            JOptionPane.showMessageDialog(null,
+                    new FondoPanel("RONDA " + (i + 1) + " / " + enemigos.size(),
+                            "Enemigo: " + enemigo.getNombre() + "\n" + enemigo.getRol()
+                            + "\nIA: " + dificultad),
+                    "BATTLE LEGENDS", JOptionPane.PLAIN_MESSAGE);
+
+            PantallaCombate pantalla = new PantallaCombate(jugador, enemigo, i + 1, enemigos.size());
+            PantallaCombate.Resultado resultado = pantalla.mostrar();
+
+            if (resultado == PantallaCombate.Resultado.ABANDONO) {
+                return;
             }
+            if (resultado == PantallaCombate.Resultado.DERROTA) {
+                JOptionPane.showMessageDialog(null,
+                        new FondoPanel("DERROTA",
+                                "Caíste en la ronda " + (i + 1) + " de " + enemigos.size()
+                                + ".\nInténtalo de nuevo."),
+                        "BATTLE LEGENDS", JOptionPane.PLAIN_MESSAGE);
+                return;
+            }
+
+            // Entre rondas el jugador recupera parte de su vida y un reparo
+            jugador.recuperar(0.35);
         }
+
+        logros.desbloquear(SistemaLogros.CAMPEON);
+        JOptionPane.showMessageDialog(null,
+                new FondoPanel("¡CAMPEÓN!",
+                        jugador.getNombre() + " superó las " + enemigos.size() + " rondas."),
+                "BATTLE LEGENDS", JOptionPane.PLAIN_MESSAGE);
     }
 
-    public void seleccionarPersonajes(Personaje jugador, Personaje enemigo) {
-        this.jugadorSeleccionado = jugador;
-        this.enemigoSeleccionado = enemigo;
+    private Jugador elegirLuchador() {
+        Jugador[] luchadores = {Jugador.guerrero(), Jugador.arquero(), Jugador.karma()};
+        String[] opciones = {
+            luchadores[0].getNombre() + " (" + luchadores[0].getRol() + ")",
+            luchadores[1].getNombre() + " (" + luchadores[1].getRol() + ")",
+            luchadores[2].getNombre() + " (" + luchadores[2].getRol() + ")"
+        };
+
+        StringBuilder detalle = new StringBuilder("Elige tu luchador\n");
+        for (Jugador j : luchadores) {
+            detalle.append("\n").append(j.getNombre()).append(": VIDA ").append(j.getVidaMaxima())
+                    .append("  ATK ").append(j.getAtaque()).append("  DEF ").append(j.getDefensa());
+        }
+
+        int seleccion = JOptionPane.showOptionDialog(
+                null,
+                new FondoPanel("MODO BATALLA", detalle.toString()),
+                "Modo Batalla",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                opciones,
+                opciones[0]
+        );
+
+        if (seleccion < 0 || seleccion >= luchadores.length) {
+            return null;
+        }
+        return luchadores[seleccion];
     }
 
-    public void seleccionarDificultad(String dificultad) {
-        this.dificultad = dificultad;
+    static List<Enemigo> crearEnemigos(InteligenciaEnemiga.Nivel nivel) {
+        double escala = (nivel == InteligenciaEnemiga.Nivel.FACIL) ? 0.85
+                : (nivel == InteligenciaEnemiga.Nivel.DIFICIL) ? 1.15 : 1.0;
+
+        List<Enemigo> lista = new ArrayList<>();
+        lista.add(new Enemigo("Dron Centinela", "Unidad de vigilancia",
+                escalar(70, escala), escalar(14, escala), escalar(3, escala), nivel));
+        lista.add(new Enemigo("Ciber-Asesino", "Cazador de la red",
+                escalar(90, escala), escalar(17, escala), escalar(5, escala), nivel));
+        lista.add(new Enemigo("Guardián del Muro Negro", "Jefe final",
+                escalar(120, escala), escalar(20, escala), escalar(7, escala), nivel));
+        return lista;
     }
 
-    public void iniciarEnfrentamiento() {
-        if (jugadorSeleccionado == null) {
-            jugadorSeleccionado = new CombatienteBase("Runner", "Runner", 100, 22, 8);
-        }
-        if (enemigoSeleccionado == null) {
-            enemigoSeleccionado = new CombatienteBase("Arquero", "Arquero", 100, 18, 6);
-        }
-
-        combateActual = new Combate(jugadorSeleccionado, enemigoSeleccionado);
-        combateActual.iniciarCombate();
-
-        while (combateActual.verificarGanador() == null) {
-            combateActual.procesarTurno();
-        }
-
-        registrarResultado();
-
-        if (goreActivado) {
-            mostrarGifPorResultado();
-        } else {
-            System.out.println("Opción Gore desactivada: no se muestran animaciones.");
-        }
-    }
-
-    private boolean esRunner(String rol) {
-        return rol.contains("runner") || rol.contains("retrunner");
-    }
-
-    private boolean esArquero(String rol) {
-        return rol.contains("arque");
-    }
-
-    private boolean esMerc(String rol) {
-        return rol.contains("merc");
-    }
-
-    private void mostrarGifPorResultado() {
-        if (combateActual == null) {
-            return;
-        }
-        Personaje ganador = combateActual.verificarGanador();
-        if (ganador == null) {
-            return;
-        }
-
-        Personaje perdedor = (ganador == jugadorSeleccionado) ? enemigoSeleccionado : jugadorSeleccionado;
-        String rolGanador = ganador.getRol().toLowerCase();
-        String rolPerdedor = perdedor.getRol().toLowerCase();
-
-        String gifAUsar = null;
-
-        if (esRunner(rolGanador) && esMerc(rolPerdedor)) {
-            gifAUsar = GIF_RUNNER_DERROTA_MERC;
-        } else if (esRunner(rolGanador) && esArquero(rolPerdedor)) {
-            gifAUsar = GIF_RUNNER_DERROTA_ARQUERO;
-        } else if (esMerc(rolGanador) && esArquero(rolPerdedor)) {
-            gifAUsar = GIF_MERC_DERROTA_ARQUERO;
-        } else if (esMerc(rolGanador) && esRunner(rolPerdedor)) {
-            gifAUsar = GIF_MERC_DERROTA_RUNNER;
-        } else if (esArquero(rolGanador) && esRunner(rolPerdedor)) {
-            gifAUsar = GIF_ARQUERO_DERROTA_RUNNER;
-        } else if (esArquero(rolGanador) && esMerc(rolPerdedor)) {
-            gifAUsar = GIF_ARQUERO_DERROTA_MERC;
-        }
-
-        if (gifAUsar == null) {
-            System.out.println("No hay GIF Gore configurado para " + ganador.getRol() + " derrotando a " + perdedor.getRol() + ".");
-            return;
-        }
-
-        File archivoGif = new File(CARPETA_GIFS + gifAUsar);
-        if (!archivoGif.exists()) {
-            System.out.println("Aviso: No se encontró el GIF en -> " + archivoGif.getAbsolutePath());
-            return;
-        }
-
-        System.out.println("Mostrando animación Gore: " + gifAUsar);
-        SwingUtilities.invokeLater(() -> {
-            JFrame ventana = new JFrame("Battle Legends - " + ganador.getRol() + " derrota a " + perdedor.getRol());
-            ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-            JLabel etiquetaGif = new JLabel(new ImageIcon(archivoGif.getPath()));
-            ventana.add(etiquetaGif);
-            ventana.pack();
-            ventana.setLocationRelativeTo(null);
-            ventana.setVisible(true);
-        });
-    }
-
-    public void registrarResultado() {
-        if (combateActual == null) {
-            return;
-        }
-        Personaje ganador = combateActual.verificarGanador();
-        if (ganador != null) {
-            System.out.println("Ganador del enfrentamiento: " + ganador.getNombre()
-                    + " [" + ganador.getRol() + "] (Dificultad: "
-                    + (dificultad != null ? dificultad : "Normal") + ")");
-        }
+    private static int escalar(int valor, double factor) {
+        return Math.max(1, (int) Math.round(valor * factor));
     }
 }

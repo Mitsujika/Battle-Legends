@@ -108,10 +108,22 @@ public class Configuracion {
         } while (seleccion != 4 && seleccion != -1);
     }
 
+    public String getDificultad() {
+        return dificultad;
+    }
+
+    public int getVolumen() {
+        return volumen;
+    }
+
+    public boolean isGore() {
+        return gore;
+    }
+
     public void cambiarVolumen(int nuevoVolumen) {
         if (nuevoVolumen >= 0 && nuevoVolumen <= 100) {
             volumen = nuevoVolumen;
-            sistemaSonido.ajustarVolumen();
+            sistemaSonido.ajustarVolumen(volumen);
         } else {
             JOptionPane.showMessageDialog(
                 null,
