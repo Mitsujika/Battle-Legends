@@ -1,0 +1,75 @@
+package battlelegends;
+
+public class Combate {
+    private Personaje participante1;
+    private Personaje participante2;
+    private int turno;
+    private final int vidaInicialParticipante1;
+    private final int vidaInicialParticipante2;
+
+    public Combate(Personaje participante1, Personaje participante2) {
+        this.participante1 = participante1;
+        this.participante2 = participante2;
+        this.vidaInicialParticipante1 = (participante1 != null) ? participante1.getVida() : 100;
+        this.vidaInicialParticipante2 = (participante2 != null) ? participante2.getVida() : 100;
+        this.turno = 1;
+    }
+
+    public void iniciarCombate() {
+        this.turno = 1;
+        System.out.println("=== INICIO DE COMBATE ===");
+        System.out.println(participante1.getNombre() + " [" + participante1.getRol() + "] VS "
+                + participante2.getNombre() + " [" + participante2.getRol() + "]");
+    }
+
+    public void procesarTurno() {
+        if (verificarGanador() != null) {
+            return;
+        }
+
+        System.out.println("--- Turno " + turno + " ---");
+        participante1.atacar(participante2);
+
+        if (verificarGanador() == null) {
+            participante2.atacar(participante1);
+        }
+
+        turno++;
+    }
+
+    public Personaje verificarGanador() {
+        if (participante1 == null || participante2 == null) {
+            return null;
+        }
+        if (!participante1.estaVivo() && participante2.estaVivo()) {
+            return participante2;
+        }
+        if (!participante2.estaVivo() && participante1.estaVivo()) {
+            return participante1;
+        }
+        return null;
+    }
+
+    public void reiniciarCombate() {
+        if (participante1 != null) {
+            participante1.vida = this.vidaInicialParticipante1;
+        }
+        if (participante2 != null) {
+            participante2.vida = this.vidaInicialParticipante2;
+        }
+        this.turno = 1;
+        System.out.println("Combate reiniciado. Turno actual: " + this.turno);
+    }
+
+    public Personaje getParticipante1() {
+        return participante1;
+    }
+
+    public Personaje getParticipante2() {
+        return participante2;
+    }
+
+    public int getTurno() {
+        return turno;
+    }
+}
