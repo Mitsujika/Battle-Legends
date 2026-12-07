@@ -11,8 +11,8 @@ import java.awt.Dimension;
 
 public class Dialogo {
 
-    private String texto;
-    private String personajeEmisor;
+    private final String texto;
+    private final String personajeEmisor;
 
     public Dialogo(String texto, String personajeEmisor) {
         this.texto = texto;
