@@ -5,7 +5,7 @@ import javax.swing.JOptionPane;
 import java.util.List;
 
 public class BattleLegends {
-    public static final String VERSION = "1.2.1";
+    public static final String VERSION = "1.3.0";
 
     public static void main(String[] args) {
         if (args.length > 0 && "--version".equals(args[0])) {
@@ -24,8 +24,9 @@ public class BattleLegends {
         }
         if (args.length > 0 && "--comprobar-recursos".equals(args[0])) {
             List<String> faltantes = RecursosJuego.comprobarObligatorios();
+            faltantes.addAll(RecursosJuego.comprobarAudios());
             if (faltantes.isEmpty()) {
-                System.out.println("Battle Legends: los fondos, la historia y los personajes están disponibles.");
+                System.out.println("Battle Legends: fondos, historia, personajes, seis narraciones y tres músicas disponibles.");
             } else {
                 System.err.println("No se encontraron los recursos: " + String.join(", ", faltantes));
                 System.exit(1);

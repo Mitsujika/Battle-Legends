@@ -12,6 +12,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import javax.imageio.ImageIO;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 /** Localiza los recursos tanto en el JAR como al ejecutar un archivo en NetBeans. */
 public final class RecursosJuego {
@@ -115,6 +118,31 @@ public final class RecursosJuego {
         for (String recurso : OBLIGATORIOS) {
             if (cargarImagen(recurso) == null) {
                 faltantes.add(recurso);
+            }
+        }
+        return faltantes;
+    }
+
+    /** Comprueba cabeceras sin abrir altavoces ni cargar las canciones en memoria. */
+    public static List<String> comprobarAudios() {
+        List<String> rutas = new ArrayList<>();
+        for (EscenaHistoria escena : CatalogoEscenarios.crearHistoriaNarrada()) {
+            rutas.add(escena.rutaAudio());
+        }
+        for (CatalogoMusica pista : CatalogoMusica.values()) rutas.add(pista.getRutaAudio());
+        List<String> faltantes = new ArrayList<>();
+        for (String ruta : rutas) {
+            URL recurso = localizar(ruta);
+            if (recurso == null) {
+                faltantes.add(ruta);
+                continue;
+            }
+            try (AudioInputStream audio = AudioSystem.getAudioInputStream(recurso)) {
+                if (audio.getFrameLength() <= 0 || audio.getFormat().getSampleRate() <= 0) {
+                    faltantes.add(ruta);
+                }
+            } catch (IOException | UnsupportedAudioFileException error) {
+                faltantes.add(ruta);
             }
         }
         return faltantes;

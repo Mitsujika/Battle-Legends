@@ -24,12 +24,15 @@ public final class PruebasProyecto {
             "jar", RESULTADOS.resolve("batalla.png").toString()
         }));
         ejecutar("historia", () -> HistoriaCheck.main(new String[0]));
+        ejecutar("historia-narrada", () -> HistoriaNarradaTest.main(new String[0]));
+        ejecutar("audio", () -> battlelegends.audio.ReproductorJavaSoundTest.main(new String[0]));
+        ejecutar("musica-batalla", () -> MusicaBatallaTest.main(new String[0]));
         ejecutar("integracion-ui", () -> IntegracionJuegoTest.main(new String[0]));
         ejecutar("menu-visual", () -> MenuVisualTest.main(new String[0]));
         ejecutar("logros-visibles", () -> LogrosBatallaVisiblesTest.main(new String[0]));
         ejecutar("animaciones-finales", () -> AnimacionesFinalesTest.main(new String[0]));
         ejecutar("diagnostico", DiagnosticoIntegracion::comprobar);
-        System.out.println("OK: 11 grupos de pruebas. Informes en build/test-results/.");
+        System.out.println("OK: 14 grupos de pruebas. Informes en build/test-results/.");
     }
 
     private static void ejecutar(String nombre, Prueba prueba) throws Exception {

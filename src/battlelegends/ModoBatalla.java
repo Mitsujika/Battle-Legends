@@ -16,6 +16,8 @@ import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.Toolkit;
 import java.awt.Window;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.net.URL;
 import java.util.List;
 import java.util.Locale;
@@ -269,7 +271,28 @@ public class ModoBatalla {
         ventana.setMinimumSize(ventana.getSize());
         ventana.setResizable(true);
         ventana.setLocationRelativeTo(null);
-        ventana.setVisible(true);
+        MusicaBatalla musica = new MusicaBatalla(escenarioSeleccionado,
+                configuracionCompartida == null ? 70 : configuracionCompartida.getVolumen(),
+                mensaje -> {
+                    panel.setToolTipText("Música no disponible. " + mensaje);
+                    System.err.println("[Música de batalla] " + mensaje);
+                });
+        ventana.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent evento) {
+                musica.iniciar();
+            }
+
+            @Override
+            public void windowClosed(WindowEvent evento) {
+                musica.close();
+            }
+        });
+        try {
+            ventana.setVisible(true);
+        } finally {
+            musica.close();
+        }
     }
 
     public void iniciarEnfrentamiento() {

@@ -1,48 +1,50 @@
 {
-  "version": "1.2.1",
+  "version": "1.3.0",
   "fecha": "2026-12-07",
   "zona_horaria": "America/Bogota",
-  "base_anterior": "78349fd494ed08a341326a4d4ca12f114a4675d2",
-  "grupos_correctos": 11,
+  "base_anterior": "112df70970f1635aebf02938c7987bd61cdccad9",
+  "grupos_correctos": 14,
   "resultados": {
     "acciones": "OK: 306 comprobaciones de cuatro acciones, enfriamientos, impacto, reinicio, salida y derrota.",
     "animaciones-finales": "OK: 45 comprobaciones de cinemáticas, preferencias y avisos de logros.",
+    "audio": "AUDIO MOTOR OK: 134 comprobaciones; decodificación WAV real, salida simulada, sin hardware.",
     "batallas": "OK: 5467 comprobaciones; 54 partidas completas; 34 victorias, 20 derrotas; tres escenarios; seis GIF desde jar.",
     "diagnostico": "OK: Java/Scala, Reflection, JDBC, persistencia y serialización verificados.",
+    "historia-narrada": "OK: 216 comprobaciones de historia narrada: seis audios PCM, cinco viñetas originales, avance natural único, cancelación, repetición, volumen, errores, teclado y pantalla final completamente negra.",
     "historia": "HISTORIA OK: 5 viñetas exactas; recursos 1600x900 íntegros; 15 renders sin controles superpuestos; Anterior/Siguiente/Finalizar/menú/flechas/Escape/reinicio/cierre único.",
     "integracion-ui": "OK: 100 comprobaciones de combate, logros, preferencias y navegación.",
     "logros-visibles": "OK: 142 comprobaciones de avisos, acceso a logros, reproducción final y diseño 640/1100.",
     "menu-visual": "OK: 57 comprobaciones del menú, seis opciones y diseño 760/1000.",
     "modelo": "OK: 42 comprobaciones de modelo, balance, IA y enfriamientos.",
+    "musica-batalla": "OK: 59 comprobaciones de música, recursos y ciclo de batalla.",
     "progreso": "OK: 61 comprobaciones de JDBC, logros, Scala, Reflection, genéricos y serialización.",
     "recursos-originales": "OK: 17 fondos, viñetas, hojas de personajes y GIF idénticos al original."
   },
   "recursos_originales_identicos": 17,
   "reglas_combate_conservadas": true,
-  "regresion_compilacion_comprobaciones_linux": 58,
+  "archivos_audio": {
+    "narraciones": 6,
+    "musica": 3,
+    "pcm_identico_a_decodificacion_original": true
+  },
   "windows_nativo_ejecutado": false,
   "github_actions_remoto_ejecutado": false,
+  "salida_audio_fisica_verificada": false,
+  "audio_clip_simulado": true,
   "swing_renderizado_sin_escritorio": true,
   "scala_en_jar_principal": true,
   "dependencias_runtime": [
     "scala-library-2.13.18.jar",
     "h2-2.5.252.jar"
   ],
-  "sha256_jar": "fa2aaab836116a43919fb9d71f6dca13288018d04f3f3e2f87110e0f507b04d2",
+  "sha256_jar": "54e01d739e895e720f22b0c2c47ca33056e4542a33b6c2ab1fde271a7b2d671c",
   "ant_final": {
     "copia_limpia": true,
-    "comandos_codigo_cero": 9,
-    "version": "1.2.1",
+    "ruta_con_espacios_y_parentesis": true,
+    "comandos_codigo_cero": 4,
+    "version": "1.3.0",
     "adapter_reflection_presente": true,
     "origen_clases": "build/classes",
-    "timer_real_turno_completado": true,
-    "gif_callbacks": 5,
-    "sha256_dist_ant": "4b3b9d35c5c00fa8712ccfdbcde38fab2a3a8f4804506eb44f4fcfbfd4c55afe"
-  },
-  "timer_real_jar": {
-    "avance_ms": 752,
-    "pixeles_distintos": 68252,
-    "turno_completado": 2,
-    "gif_callbacks": 5
+    "wav_identicos_a_src": 9
   }
 }

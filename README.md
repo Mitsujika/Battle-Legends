@@ -1,10 +1,11 @@
-# Battle Legends 1.2.1
+# Battle Legends 1.3.0
 
 Proyecto Java Swing para NetBeans, configurado para Java 21.
 
 Esta entrega incluye el menú visual, los tres personajes animados, las cuatro
-acciones de combate y el sistema de logros. La carpeta del ZIP se llama
-**Battle-Legends-1.2.1** y el proyecto aparece como **BattleLegends 1.2.1** en
+acciones de combate y el sistema de logros. Añade las seis narraciones de la
+historia y una canción para cada escenario de batalla. La carpeta del ZIP se llama
+**Battle-Legends-1.3.0** y el proyecto aparece como **BattleLegends 1.3.0** en
 NetBeans. El menú muestra esa misma versión para distinguirla de entregas anteriores.
 
 ## Ejecutar directamente en Windows
@@ -13,12 +14,12 @@ NetBeans. El menú muestra esa misma versión para distinguirla de entregas ante
 2. Abre **Iniciar-Battle-Legends.bat**.
 
 La entrega incluye `ejecutable/BattleLegends.jar` con los fondos, las viñetas,
-los personajes y las animaciones incorporados. Solo necesita Java 21 o superior;
+los personajes, las animaciones y los nueve audios incorporados. Solo necesita Java 21 o superior;
 no requiere compilar desde NetBeans. En Linux o macOS se puede ejecutar `sh iniciar.sh`.
 
 ## Ejecutar en NetBeans
 
-1. Cierra el proyecto anterior y abre la carpeta **Battle-Legends-1.2.1** en NetBeans.
+1. Cierra el proyecto anterior y abre la carpeta **Battle-Legends-1.3.0** en NetBeans.
 2. Comprueba que la plataforma Java del proyecto sea un JDK 21.
 3. Ejecuta **Clean and Build** y después **Run Project** (F6).
 
@@ -42,7 +43,7 @@ No necesitas cerrar el IDE entre las siguientes ejecuciones.
 
 Si la consola muestra una ruta como `Battle-Legends-fondos-y-cinematica (1)` o
 ves un menú pequeño sin Logros y una batalla con solo Atacar, estás ejecutando
-una entrega anterior. Comprueba la ruta y abre la carpeta de la versión 1.2.1.
+una entrega anterior. Comprueba la ruta y abre la carpeta de la versión 1.3.0.
 
 Para reconstruir el ejecutable fuera de NetBeans, usa **construir.bat** en
 Windows o `bash construir.sh` en Linux/macOS con un JDK 21 instalado.
@@ -53,7 +54,8 @@ El menú usa uno de los escenarios originales como fondo, con tarjetas para
 Batalla, Historia, Logros y Escenarios. Configuración y Salir permanecen
 accesibles. El tema oscuro con acentos rojo y cian se comparte con el combate,
 las barras de vida, la preparación de batalla, la configuración y los logros.
-La historia conserva las cinco imágenes completas y sus controles de navegación.
+La historia conserva las cinco imágenes completas y añade una sexta escena
+completamente negra. Cada escena reproduce su narración antes de avanzar.
 
 Los botones de combate mantienen las cuatro acciones originales y sus reglas.
 Se añaden accesos a Logros y a la repetición de la cinemática final, junto con
@@ -76,23 +78,35 @@ completa, con un aviso si falta algún recurso.
 
 ## Modo Historia
 
-La historia comienza directamente con las cinco viñetas suministradas,
-en este orden:
+La historia comienza directamente con las cinco viñetas suministradas y termina
+con una escena negra. Se reproducen los audios del acto 1 al acto 6, en este orden:
 
 1. «Me arrebataron todo aquella noche.»
 2. «Desde entonces, solo vivo para encontrar respuestas.»
 3. «Armero luchaba por poder, no por justicia.»
 4. «Netrunner conocía los secretos de nuestros enemigos.»
 5. «KarMa entró en nuestras mentes y cambió nuestro destino.»
+6. Fondo completamente negro, sin texto ni controles visibles, con el audio final.
 
 Cada ilustración se muestra completa, conservando su proporción y su texto.
-Los controles están fuera de la viñeta. **Anterior** y **Siguiente** permiten
-recorrerla; en KarMa, **Finalizar** vuelve al menú. También puedes usar las
-flechas izquierda/derecha y Escape para regresar al menú. Al abrir otra vez
-Modo Historia, vuelve a empezar en «Me arrebataron todo».
+Al terminar naturalmente un audio, comienza la escena siguiente. Al terminar
+el sexto audio se vuelve al menú. El avance usa el evento de finalización del
+sonido, por lo que no depende de un tiempo fijo calculado con antelación.
+
+En las primeras cinco escenas, **Anterior**, **Siguiente**, **Repetir audio**
+y **Volver al menú** están fuera de la ilustración. Cambiar de escena o salir
+cancela el audio anterior. Las flechas izquierda/derecha y **Escape** funcionan
+también durante la pantalla negra. Al abrir otra vez Modo Historia, vuelve a
+empezar en «Me arrebataron todo».
+
+La narración utiliza el volumen guardado en **Configuración**. Un volumen de
+0 % silencia el audio y conserva el avance automático. Si el dispositivo o el
+archivo falla, se puede continuar manualmente; una interrupción no salta escenas.
 
 Estas cinco viñetas reemplazan la introducción anterior y el recorrido por
 los fondos de batalla. Sus PNG se encuentran en `src/battlelegends/historia/`.
+Los audios están en `src/battlelegends/historia/audio/`; la secuencia, los
+formatos y la comprobación de integridad se describen en `docs/HISTORIA_AUDIO.md`.
 
 ## Modo Batalla
 
@@ -106,6 +120,25 @@ los fondos de batalla. Sus PNG se encuentran en `src/battlelegends/historia/`.
    aparece el resultado y se bloquean las acciones.
 6. **Reiniciar batalla** restaura la vida y el turno inicial; **Volver al menú**
    o cerrar la ventana regresa al menú principal.
+
+### Música por escenario
+
+| Escenario | Música incluida |
+| --- | --- |
+| Ruinas Industriales | Carretera del Páramo |
+| Ciudad del Eclipse | Ciudad Invadida al Atardecer |
+| Núcleo de Control | Puesto Militar - Trinchera |
+
+La canción empieza al abrir el combate y se repite mientras esa ventana
+permanezca abierta, incluidos el resultado y la cinemática final. Salir al menú
+o cerrar la ventana detiene la música. Reiniciar el combate no reinicia la pista.
+El volumen se toma de **Configuración** al abrir la batalla.
+
+Los WAV incluidos permiten usar Java Sound sin instalar reproductores ni
+descargar dependencias. Los originales conservan su contenido y duración;
+la conversión y las sumas de integridad están en `docs/MUSICA_BATALLA.md`.
+
+### Acciones conservadas
 
 | Acción | Efecto |
 | --- | --- |

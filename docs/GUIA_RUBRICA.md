@@ -4,6 +4,11 @@
 
 Esta ampliación conserva la historia de cinco viñetas, los tres escenarios, las hojas de personajes, los GIF, las cuatro acciones y los valores de combate de la entrega anterior. Añade progreso persistente, logros y componentes técnicos que se pueden explicar y probar. La nueva opción **Logros** del menú permite consultar y trasladar el progreso.
 
+La versión 1.3.0 mantiene esos componentes y añade seis narraciones (cinco
+viñetas y un final negro) y tres canciones de batalla. El contrato de audio
+se prueba con una salida simulada y archivos WAV reales, sin depender de un
+dispositivo de sonido durante las pruebas automatizadas.
+
 Los 17 recursos gráficos originales se verifican mediante SHA-256 en `test/recursos-originales.sha256`. Los controles de espera de habilidades se trasladaron al modelo: el comportamiento del juego se conserva, pero las reglas también se aplican cuando no hay una ventana gráfica.
 
 ## Relación con la rúbrica fotografiada

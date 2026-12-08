@@ -1,22 +1,39 @@
-BATTLE LEGENDS 1.2.1
-Interfaz visual, personajes animados, cuatro acciones y logros.
+BATTLE LEGENDS 1.3.0
+Historia narrada, música por escenario, personajes animados y logros.
 
 CÓMO ABRIR ESTA ENTREGA
-1. Extrae TODO el ZIP. Su carpeta se llama Battle-Legends-1.2.1.
+1. Extrae TODO el ZIP. Su carpeta se llama Battle-Legends-1.3.0.
 2. Para jugar directamente, abre Iniciar-Battle-Legends.bat.
 3. Para NetBeans, cierra el proyecto anterior y abre esta carpeta nueva.
-   En Proyectos debe aparecer BattleLegends 1.2.1.
+   En Proyectos debe aparecer BattleLegends 1.3.0.
 4. Selecciona JDK 21. Puedes usar Run Project (F6) o Run File (Shift+F6).
 
 CÓMO RECONOCERLA
-El menú tiene una ilustración de fondo y muestra VERSIÓN 1.2.1.
+El menú tiene una ilustración de fondo y muestra VERSIÓN 1.3.0.
 Ofrece Modo Batalla, Modo Historia, Logros, Escenarios, Configuración y Salir.
 En batalla aparecen los personajes y estas cuatro acciones:
 Atacar / Defenderse / Habilidad especial / Reparar/curar.
 
 Si ves un menú pequeño con cinco botones o una batalla con solo Atacar,
 se está ejecutando otra carpeta o una compilacion anterior. Comprueba
-la ruta mostrada por NetBeans y abre Battle-Legends-1.2.1.
+la ruta mostrada por NetBeans y abre Battle-Legends-1.3.0.
+
+HISTORIA CON AUDIO
+Son seis escenas: las cinco imágenes originales y una última completamente
+negra, sin texto. Cada una reproduce su audio del acto 1 al acto 6.
+Al terminar el sonido, avanza a la siguiente. Al terminar el sexto, vuelve
+al menú. Puedes usar Anterior, Siguiente o Repetir audio en las imágenes.
+Las flechas izquierda/derecha y Escape funcionan también en el fondo negro.
+Cambiar de escena o salir detiene la narración anterior.
+
+MÚSICA DE BATALLA
+Ruinas Industriales: Carretera del Páramo.
+Ciudad del Eclipse: Ciudad Invadida al Atardecer.
+Núcleo de Control: Puesto Militar - Trinchera.
+Cada canción se repite durante la batalla y se detiene al salir al menú.
+Se conserva durante el resultado, los logros y la cinemática final.
+El volumen de narración y música se ajusta desde Configuración.
+Los nueve audios están incluidos; no necesitas instalar un reproductor.
 
 ANIMACIONES Y LOGROS
 Los personajes se animan siempre durante el combate.

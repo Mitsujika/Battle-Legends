@@ -1,5 +1,6 @@
 package battlelegends;
 
+import battlelegends.audio.ReproductorJavaSound;
 import java.awt.Dimension;
 import java.awt.Frame;
 import java.awt.GraphicsEnvironment;
@@ -7,31 +8,54 @@ import java.awt.Rectangle;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.Objects;
+import java.util.function.IntSupplier;
 import javax.swing.JDialog;
+import javax.swing.SwingUtilities;
 
 public class ModoHistoria {
 
-    private final Escenario[] escenarios;
+    private final EscenaHistoria[] escenas;
+    private final IntSupplier volumen;
     private PanelHistoria panelActual;
 
     public ModoHistoria() {
-        this(CatalogoEscenarios.crearHistoria());
+        this(new Configuracion());
+    }
+
+    public ModoHistoria(Configuracion configuracion) {
+        this(CatalogoEscenarios.crearHistoriaNarrada(), Objects.requireNonNull(configuracion)::getVolumen);
     }
 
     public ModoHistoria(Escenario... escenarios) {
-        this.escenarios = Objects.requireNonNull(escenarios).clone();
+        this(java.util.Arrays.stream(Objects.requireNonNull(escenarios))
+                .map(escenario -> new EscenaHistoria(escenario, null, false))
+                .toArray(EscenaHistoria[]::new), () -> 70);
+    }
+
+    private ModoHistoria(EscenaHistoria[] escenas, IntSupplier volumen) {
+        this.escenas = escenas.clone();
+        this.volumen = volumen;
     }
 
     public void iniciarHistoria() {
-        if (escenarios.length == 0) {
+        if (!SwingUtilities.isEventDispatchThread()) {
+            SwingUtilities.invokeLater(this::iniciarHistoria);
+            return;
+        }
+        if (escenas.length == 0) {
             return;
         }
         JDialog ventana = new JDialog((Frame) null, "Battle Legends - Modo historia", true);
-        PanelHistoria panel = new PanelHistoria(escenarios, ventana::dispose, ventana::dispose);
+        PanelHistoria panel = new PanelHistoria(escenas, new ReproductorJavaSound(), volumen,
+                ventana::dispose, ventana::dispose);
         panelActual = panel;
         ventana.setContentPane(panel);
         ventana.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
         ventana.addWindowListener(new WindowAdapter() {
+            @Override public void windowOpened(WindowEvent evento) {
+                panel.iniciarNarracion();
+            }
+
             @Override
             public void windowClosing(WindowEvent evento) {
                 panel.volverAlMenu();
@@ -51,6 +75,7 @@ public class ModoHistoria {
         try {
             ventana.setVisible(true);
         } finally {
+            panel.liberarAudio();
             panelActual = null;
             ventana.dispose();
         }

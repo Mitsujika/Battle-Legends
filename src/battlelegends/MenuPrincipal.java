@@ -43,7 +43,7 @@ public class MenuPrincipal {
     public void seleccionarModo() {
         switch (opcion) {
             case 0:
-                ModoHistoria historia = new ModoHistoria();
+                ModoHistoria historia = new ModoHistoria(configuracion);
                 historia.iniciarHistoria();
                 break;
 

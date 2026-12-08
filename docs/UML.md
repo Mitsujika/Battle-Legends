@@ -2,7 +2,7 @@
 
 Estos diagramas representan la ampliación real del código. El recorrido de historia sigue siendo lineal y conserva sus paneles y recursos. Las asociaciones indican colaboración; no atribuyen una relación de composición donde los objetos se reciben desde fuera.
 
-## Presentación de la versión 1.2.1
+## Presentación de la versión 1.3.0
 
 | Clase | Responsabilidad |
 | --- | --- |
@@ -12,6 +12,12 @@ Estos diagramas representan la ampliación real del código. El recorrido de his
 | `PanelBatalla` | Presenta personajes, animaciones, acciones, avisos de logros y acceso a la cinemática final. |
 | `ModoBatalla` | Prepara participantes y resultado, conserva la opción de cinemática y entrega los nuevos logros a la vista. |
 | `PanelLogros` | Consulta el progreso real y presenta logros, historial e importación/exportación. |
+| `EscenaHistoria` | Relaciona una viñeta con su narración o declara el fondo negro final. |
+| `PanelHistoria` | Coordina seis escenas, navegación manual, repetición y avance por fin natural del audio. |
+| `MusicaBatalla` | Mantiene una pista en bucle durante la vida de la ventana de combate. |
+| `CatalogoMusica` | Asigna una de las tres canciones a cada escenario. |
+| `ReproductorAudio` | Contrato inyectable de reproducción, cancelación y cierre. |
+| `ReproductorJavaSound` | Decodifica WAV, aplica volumen y libera el dispositivo fuera del hilo de Swing. |
 
 La presentación depende del modelo existente. Los cambios visuales no modifican
 `Combate`, `Personaje`, sus subclases ni las reglas Scala.

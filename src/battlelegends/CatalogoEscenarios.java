@@ -47,4 +47,19 @@ public final class CatalogoEscenarios {
                     carpetaHistoria + "05-karma.png")
         };
     }
+
+    /** Cinco imágenes originales y un sexto acto completamente negro. */
+    public static EscenaHistoria[] crearHistoriaNarrada() {
+        Escenario[] imagenes = crearHistoria();
+        String carpeta = "/battlelegends/historia/audio/";
+        String[] archivos = {"01-aquella-noche.wav", "02-respuestas.wav", "03-armero.wav",
+            "04-netrunner.wav", "05-karma.wav", "06-epilogo.wav"};
+        EscenaHistoria[] escenas = new EscenaHistoria[6];
+        for (int i = 0; i < imagenes.length; i++) {
+            escenas[i] = new EscenaHistoria(imagenes[i], carpeta + archivos[i], false);
+        }
+        escenas[5] = new EscenaHistoria(new Escenario("Fondo negro final", ""),
+                carpeta + archivos[5], true);
+        return escenas;
+    }
 }
