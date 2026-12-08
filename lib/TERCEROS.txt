@@ -1,0 +1,18 @@
+Battle Legends contiene redistribuciones binarias sin modificar de:
+
+Scala 2.13.18 (scala-library, scala-compiler y scala-reflect)
+Proyecto: https://www.scala-lang.org/
+Licencia Apache 2.0. Se conservan los archivos LICENSE y NOTICE de cada
+artefacto en lib/licencias/ y en el JAR original correspondiente.
+
+H2 Database Engine 2.5.252
+Proyecto: https://h2database.com/
+Disponible bajo Mozilla Public License 2.0 o Eclipse Public License 1.0.
+Se incluye el texto de ambas licencias en lib/licencias/h2-LICENSE.html.
+Fuente original: https://h2database.com/html/license.html
+Estas bibliotecas se suministran sin garantia; se aplican los descargos
+de responsabilidad y limitaciones establecidos en sus respectivas licencias.
+
+Los binarios se descargaron de Maven Central y se verificaron con sus SHA-1
+publicados. lib/SHA256SUMS conserva los SHA-256 verificados por el build.
+No se modifico el codigo de estas bibliotecas.

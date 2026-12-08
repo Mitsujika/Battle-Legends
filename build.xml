@@ -10,6 +10,52 @@
 <project name="BattleLegends" default="default" basedir=".">
     <description>Builds, tests, and runs the project BattleLegends.</description>
     <import file="nbproject/build-impl.xml"/>
+    <!-- Scala se compila a clases. Ninguna biblioteca del classpath de NetBeans
+         se reemplaza: Windows puede mantener sus archivos JAR abiertos. -->
+    <target name="compilar-scala" depends="init">
+        <exec executable="${platform.java}" dir="${basedir}" failonerror="true">
+            <arg value="tools/ConstruirProyecto.java"/>
+            <arg value="--scala-only"/>
+        </exec>
+        <delete dir="${build.classes.dir}/battlelegends/scala" quiet="true"/>
+        <mkdir dir="${build.classes.dir}"/>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="build/scala-classes" includes="battlelegends/scala/**"/>
+        </copy>
+    </target>
+    <!-- Ejecutar archivo tambien necesita los componentes cargados por Reflection.
+         Se reconstruyen todas las clases: javac.includes no conserva versiones viejas. -->
+    <target name="compilar-netbeans" depends="init">
+        <exec executable="${platform.java}" dir="${basedir}" failonerror="true">
+            <arg value="tools/ConstruirProyecto.java"/>
+            <arg value="--netbeans"/>
+        </exec>
+    </target>
+    <target name="-do-compile" depends="compilar-netbeans"/>
+    <target name="-do-compile-single" depends="compilar-netbeans"/>
+    <target name="copiar-recursos-juego" depends="init">
+        <mkdir dir="${build.classes.dir}"/>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="**/*.java,**/*.form"/>
+        </copy>
+        <copy todir="${build.classes.dir}/battlelegends/gifs">
+            <fileset dir="gifs" includes="*.gif"/>
+        </copy>
+    </target>
+    <target name="-post-compile" depends="copiar-recursos-juego"/>
+    <target name="-post-compile-single" depends="copiar-recursos-juego"/>
+    <target name="-post-jar">
+        <mkdir dir="${dist.dir}/lib"/>
+        <copy todir="${dist.dir}/lib">
+            <fileset dir="lib" includes="scala-library-2.13.18.jar,h2-2.5.252.jar,TERCEROS.txt,licencias/**"/>
+        </copy>
+    </target>
+    <target name="probar-proyecto" depends="init" description="Compila Java y Scala y ejecuta todas las pruebas sin red.">
+        <exec executable="${platform.java}" dir="${basedir}" failonerror="true">
+            <arg value="tools/ConstruirProyecto.java"/>
+            <arg value="--test"/>
+        </exec>
+    </target>
     <!--
 
     There exist several targets which are by default empty and which can be 

@@ -1,0 +1,39 @@
+name: Compilacion y pruebas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compilar y probar en Linux
+        if: runner.os != 'Windows'
+        run: sh probar.sh
+      - name: Verificar compilacion con biblioteca abierta
+        run: java tools/VerificarCompilacion.java
+      - name: Compilar y probar en Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call probar.bat
+      - name: Comprobar recursos del ejecutable
+        run: java -Djava.awt.headless=true -jar ejecutable/BattleLegends.jar --comprobar-recursos
+      - name: Comprobar Java, Scala y JDBC empaquetados
+        run: java -Djava.awt.headless=true -jar ejecutable/BattleLegends.jar --comprobar-integracion
